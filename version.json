@@ -1,7 +1,7 @@
 {
-  "version": "1.0.3",
-  "versionCode": 4,
+  "version": "1.0.4",
+  "versionCode": 5,
   "releaseDate": "2026-05-13",
-  "downloadUrl": "https://github.com/Natanael-SSilva/cantai/releases/download/v1.0.3/cantai.apk",
-  "changelog": "Melhorias na qualidade da imagem dos versículos, notificações automáticas e melhorias na anotação de versículos"
+  "downloadUrl": "https://github.com/Natanael-SSilva/cantai/releases/download/v1.0.4/cantai.apk",
+  "changelog": "Resolvido bug do clique na bíblia"
 }
