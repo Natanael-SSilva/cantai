@@ -1,45 +1,37 @@
-# Cantai — Site de Download
+# Cantai — site oficial
 
-Site oficial do app **Cantai** para distribuição do APK.
+Site estático do app **Cantai — Bíblia & Hinários**, publicado na Vercel a partir da branch `main`.
 
-## Estrutura
+| Arquivo             | Conteúdo                                                        |
+| ------------------- | --------------------------------------------------------------- |
+| `index.html`        | Página inicial: recursos, telas, privacidade e perguntas        |
+| `privacidade.html`  | Política de Privacidade (link usado no app e na Google Play)    |
+| `assets/site.css`   | Estilos compartilhados (verde floresta + dourado, Lora + DM Sans) |
+| `assets/telas/`     | Capturas do app (WebP, 600 px de largura)                       |
+| `assets/`           | Ícones, favicon e imagem de compartilhamento (`og-cantai.png`)  |
+| `version.json`      | Mantido só para compatibilidade com APKs antigos (1.0.x)        |
 
+## Quando o app for publicado na Google Play
+
+Em `index.html`, troque o atributo do `<body>`:
+
+```html
+<body data-play="em-breve">   →   <body data-play="publicado">
 ```
-cantai-site/
-├── index.html      # Site principal
-├── version.json    # Versão atual do app
-├── cantai.apk      # APK para download (você coloca aqui)
-└── README.md
+
+Os botões passam a abrir `https://play.google.com/store/apps/details?id=app.cantai.bible`.
+
+## Ao lançar uma nova versão do app
+
+1. Atualize a versão no selo do topo de `index.html` ("Versão 1.2 · Android").
+2. Se o funcionamento do app mudar algo de privacidade (novas permissões, serviços ou dados),
+   atualize `privacidade.html` **antes** de publicar e troque a data de "Última atualização".
+3. Substitua as capturas em `assets/telas/` quando o visual mudar.
+
+## Rodar localmente
+
+```bash
+python3 -m http.server 8000   # abra http://localhost:8000
 ```
 
-## Como atualizar o app
-
-1. Gere o novo APK pelo EAS:
-   ```bash
-   eas build --platform android --profile preview
-   ```
-
-2. Baixe o APK gerado e renomeie para `cantai.apk`
-
-3. Substitua o arquivo `cantai.apk` no repositório
-
-4. Atualize o `version.json`:
-   ```json
-   {
-     "version": "1.0.1",
-     "versionCode": 2,
-     "releaseDate": "2026-05-10",
-     "downloadUrl": "https://cantai-app.vercel.app/cantai.apk",
-     "changelog": "Descrição do que mudou nesta versão"
-   }
-   ```
-
-5. Faça commit e push — o Vercel atualiza automaticamente
-
-6. Na próxima vez que os usuários abrirem o app, receberão o alerta de atualização.
-
-## Deploy no Vercel
-
-1. Suba este repositório no GitHub
-2. Acesse [vercel.com](https://vercel.com) e importe o repositório
-3. Deploy automático — sem configuração necessária
+Os caminhos são absolutos (`/assets/...`), então abra pelo servidor, não pelo arquivo.

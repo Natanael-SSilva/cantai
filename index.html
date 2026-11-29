@@ -1,745 +1,1032 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cantai — Bíblia & Hinário</title>
-  <meta name="description" content="Cantai é o app da PIEBL com Bíblia em múltiplas versões, Hinário Cantor Cristão e Harpa Cristã, Devocional Diário e muito mais." />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cantai — Bíblia & Hinários</title>
+    <meta
+      name="description"
+      content="Bíblia em 6 traduções, 1.621 hinos do Cantor Cristão, Harpa Cristã e Novo Cântico, devocional diário e planos de leitura. Gratuito, sem anúncios e funciona sem internet."
+    />
+    <meta name="theme-color" content="#070f09" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icone-192.png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Cantai — Bíblia & Hinários" />
+    <meta
+      property="og:description"
+      content="Bíblia, hinários e devocional diário em um só app. Gratuito, sem anúncios e funciona sem internet."
+    />
+    <meta property="og:image" content="/assets/og-cantai.png" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-  <style>
-    :root {
-      --verde:       #0A1A0E;
-      --verde-mid:   #133220;
-      --verde-card:  #0F2518;
-      --verde-glow:  #1E6B3C;
-      --verde-light: #27854A;
-      --gold:        #C9973A;
-      --gold-light:  #E8B84A;
-      --gold-subtle: rgba(201,151,58,0.12);
-      --text:        #EAF0EA;
-      --text-muted:  #6B8A6B;
-      --text-faint:  #3A503A;
-      --border:      rgba(255,255,255,0.06);
-    }
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/site.css" />
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--verde);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 400;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* ── NOISE TEXTURE ── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.4;
-    }
-
-    /* ── HERO ── */
-    .hero {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 60px 24px 80px;
-      overflow: hidden;
-      text-align: center;
-    }
-
-    /* Orbs de fundo */
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(120px);
-      pointer-events: none;
-    }
-    .orb-1 {
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(30,107,60,0.35) 0%, transparent 70%);
-      top: -100px; left: -150px;
-      animation: drift1 18s ease-in-out infinite alternate;
-    }
-    .orb-2 {
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(201,151,58,0.15) 0%, transparent 70%);
-      bottom: 0; right: -100px;
-      animation: drift2 22s ease-in-out infinite alternate;
-    }
-    .orb-3 {
-      width: 300px; height: 300px;
-      background: radial-gradient(circle, rgba(39,133,74,0.2) 0%, transparent 70%);
-      top: 50%; left: 60%;
-      animation: drift3 16s ease-in-out infinite alternate;
-    }
-
-    @keyframes drift1 { to { transform: translate(60px, 40px); } }
-    @keyframes drift2 { to { transform: translate(-40px, -30px); } }
-    @keyframes drift3 { to { transform: translate(30px, -50px); } }
-
-    /* Ícone do app */
-    .app-icon {
-      width: 120px;
-      height: 120px;
-      border-radius: 28px;
-      background: linear-gradient(135deg, #0D2B18, #1A5C34);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 32px;
-      position: relative;
-      z-index: 1;
-      box-shadow:
-        0 0 0 1px rgba(201,151,58,0.25),
-        0 24px 60px rgba(0,0,0,0.5),
-        0 0 80px rgba(30,107,60,0.3);
-      animation: iconFloat 6s ease-in-out infinite;
-    }
-    @keyframes iconFloat {
-      0%, 100% { transform: translateY(0); }
-      50%       { transform: translateY(-12px); }
-    }
-
-    .app-icon svg { width: 72px; height: 72px; }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--gold-subtle);
-      border: 1px solid rgba(201,151,58,0.3);
-      border-radius: 100px;
-      padding: 6px 16px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--gold);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      position: relative;
-      z-index: 1;
-    }
-    .hero-badge::before {
-      content: '';
-      width: 6px; height: 6px;
-      background: var(--gold);
-      border-radius: 50%;
-      animation: pulse 2s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.4; transform: scale(0.8); }
-    }
-
-    .hero-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(64px, 12vw, 120px);
-      font-weight: 700;
-      line-height: 0.95;
-      letter-spacing: -2px;
-      background: linear-gradient(135deg, #EAF0EA 30%, #C9973A 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 16px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-subtitle {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(18px, 3vw, 24px);
-      font-style: italic;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-verse {
-      font-size: 13px;
-      color: var(--text-faint);
-      letter-spacing: 0.5px;
-      margin-bottom: 48px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Botão download */
-    .btn-download {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      background: linear-gradient(135deg, var(--verde-glow), var(--verde-light));
-      color: #fff;
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 600;
-      padding: 18px 36px;
-      border-radius: 16px;
-      position: relative;
-      z-index: 1;
-      transition: all 0.3s ease;
-      box-shadow:
-        0 4px 24px rgba(30,107,60,0.4),
-        0 0 0 1px rgba(39,133,74,0.3);
-    }
-    .btn-download:hover {
-      transform: translateY(-2px);
-      box-shadow:
-        0 8px 32px rgba(30,107,60,0.5),
-        0 0 0 1px rgba(39,133,74,0.5);
-    }
-    .btn-download svg { width: 20px; height: 20px; flex-shrink: 0; }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 14px;
-      margin-top: 16px;
-      transition: color 0.2s;
-      position: relative;
-      z-index: 1;
-    }
-    .btn-secondary:hover { color: var(--text); }
-
-    .version-info {
-      font-size: 12px;
-      color: var(--text-faint);
-      margin-top: 14px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Divisor ornamental */
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin: 80px auto;
-      max-width: 400px;
-      padding: 0 24px;
-    }
-    .divider-line {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--border), transparent);
-    }
-    .divider-icon {
-      color: var(--gold);
-      opacity: 0.5;
-      display: flex;
-      align-items: center;
-    }
-    .divider-icon svg { stroke: var(--gold); }
-
-    /* ── FEATURES ── */
-    .section {
-      padding: 0 24px 100px;
-      max-width: 1100px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    .section-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold);
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(36px, 6vw, 56px);
-      font-weight: 600;
-      text-align: center;
-      line-height: 1.1;
-      margin-bottom: 60px;
-      color: var(--text);
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-    }
-
-    .feature-card {
-      background: var(--verde-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    .feature-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(30,107,60,0.05), transparent);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    .feature-card:hover { border-color: rgba(201,151,58,0.2); transform: translateY(-4px); }
-    .feature-card:hover::before { opacity: 1; }
-
-    .feature-icon {
-      width: 48px; height: 48px;
-      background: var(--gold-subtle);
-      border: 1px solid rgba(201,151,58,0.2);
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-      color: var(--gold);
-    }
-    .feature-icon svg {
-      width: 22px; height: 22px;
-      stroke: var(--gold);
-    }
-
-    .feature-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 10px;
-    }
-
-    .feature-desc {
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
-
-    .feature-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 16px;
-    }
-    .tag {
-      font-size: 11px;
-      font-weight: 500;
-      background: rgba(30,107,60,0.2);
-      border: 1px solid rgba(30,107,60,0.3);
-      color: var(--verde-light);
-      padding: 3px 10px;
-      border-radius: 100px;
-    }
-
-    /* ── STATS ── */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      margin-bottom: 100px;
-      position: relative;
-      z-index: 1;
-      max-width: 1100px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .stat {
-      background: var(--verde-card);
-      padding: 36px 24px;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 48px;
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-    .stat-label {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    /* ── INSTALL GUIDE ── */
-    .install-steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .step {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-
-    .step-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 36px;
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1;
-      flex-shrink: 0;
-      width: 40px;
-    }
-
-    .step-text h4 {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-    .step-text p {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 40px 24px;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .footer-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-    .footer-sub {
-      font-size: 13px;
-      color: var(--text-faint);
-      margin-bottom: 24px;
-    }
-    .footer-credits {
-      font-size: 12px;
-      color: var(--text-faint);
-      line-height: 2;
-    }
-
-    /* ── RESPONSIVO ── */
-    @media (max-width: 600px) {
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .install-steps { grid-template-columns: 1fr; }
-    }
-
-    /* ── ANIMAÇÕES DE ENTRADA ── */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  </style>
-</head>
-<body>
-
-  <!-- ── HERO ── -->
-  <section class="hero">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-
-    <div class="hero-badge">Disponível para Android</div>
-
-    <div class="app-icon">
-      <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="g1" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" style="stop-color:#F0C84A"/>
-            <stop offset="100%" style="stop-color:#C9973A"/>
-          </linearGradient>
-        </defs>
-        <!-- Livro esquerdo -->
-        <rect x="8" y="18" width="26" height="38" rx="3" fill="#1E4A2B"/>
-        <!-- Livro direito -->
-        <rect x="38" y="18" width="26" height="38" rx="3" fill="#1E4A2B"/>
-        <!-- Lombada dourada -->
-        <rect x="34" y="16" width="4" height="42" rx="2" fill="url(#g1)"/>
-        <!-- Linhas página esquerda -->
-        <line x1="13" y1="28" x2="30" y2="28" stroke="#27854A" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="13" y1="34" x2="30" y2="34" stroke="#27854A" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="13" y1="40" x2="27" y2="40" stroke="#27854A" stroke-width="2.5" stroke-linecap="round"/>
-        <!-- Nota musical -->
-        <rect x="50" y="30" width="4" height="16" rx="2" fill="url(#g1)"/>
-        <ellipse cx="47.5" cy="46" rx="6" ry="4" fill="url(#g1)" transform="rotate(-15 47.5 46)"/>
-        <rect x="60" y="27" width="4" height="16" rx="2" fill="url(#g1)"/>
-        <ellipse cx="57.5" cy="43" rx="6" ry="4" fill="url(#g1)" transform="rotate(-15 57.5 43)"/>
-        <path d="M54 32 Q57 30 64 28" stroke="url(#g1)" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </svg>
-    </div>
-
-    <h1 class="hero-title">Cantai</h1>
-    <p class="hero-subtitle">Bíblia, Hinários & Devocional Diário</p>
-    <p class="hero-verse">"Cantai ao Senhor um cântico novo" — Salmos 96:1</p>
-
-    <a href="https://github.com/Natanael-SSilva/cantai/releases/download/v1.0.5/cantai.apk" class="btn-download" id="downloadBtn" download>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-        <polyline points="7 10 12 15 17 10"/>
-        <line x1="12" y1="15" x2="12" y2="3"/>
-      </svg>
-      Baixar APK
-    </a>
-
-    <p class="version-info" id="versionInfo">Verificando versão...</p>
-  </section>
-
-  <!-- Divisor -->
-  <div class="divider">
-    <div class="divider-line"></div>
-    <span class="divider-icon">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
-      </svg>
-    </span>
-    <div class="divider-line"></div>
-  </div>
-
-  <!-- ── STATS ── -->
-  <div class="stats fade-up" style="padding: 0 24px; margin-bottom: 80px;">
-    <div class="stat">
-      <div class="stat-num">7+</div>
-      <div class="stat-label">Versões da Bíblia</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">581</div>
-      <div class="stat-label">Hinos Cantor Cristão</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">640</div>
-      <div class="stat-label">Hinos Harpa Cristã</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">366</div>
-      <div class="stat-label">Devocionais Diários</div>
-    </div>
-  </div>
-
-  <!-- ── FEATURES ── -->
-  <section class="section">
-    <p class="section-label">Funcionalidades</p>
-    <h2 class="section-title">Tudo que você precisa<br/>na palma da mão</h2>
-
-    <div class="features-grid">
-      <div class="feature-card fade-up">
-        <div class="feature-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-        </svg>
-      </div>
-        <h3 class="feature-title">Bíblia Completa</h3>
-        <p class="feature-desc">Navegue pelos 66 livros em múltiplas versões. Selecione versículos, salve favoritos, escreva anotações e compare traduções lado a lado.</p>
-        <div class="feature-tags">
-          <span class="tag">ACF</span>
-          <span class="tag">ARA</span>
-          <span class="tag">NAA</span>
-          <span class="tag">NVI</span>
-          <span class="tag">ARC</span>
-          <span class="tag">+2</span>
-        </div>
-      </div>
-
-      <div class="feature-card fade-up">
-        <div class="feature-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18V5l12-2v13"/>
-          <circle cx="6" cy="18" r="3"/>
-          <circle cx="18" cy="16" r="3"/>
-        </svg>
-      </div>
-        <h3 class="feature-title">Hinários</h3>
-        <p class="feature-desc">Acesse o Cantor Cristão e a Harpa Cristã com letras organizadas por estrofes, refrão destacado e fonte ajustável para leitura fácil.</p>
-        <div class="feature-tags">
-          <span class="tag">Cantor Cristão</span>
-          <span class="tag">Harpa Cristã</span>
-        </div>
-      </div>
-
-      <div class="feature-card fade-up">
-        <div class="feature-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-        </svg>
-      </div>
-        <h3 class="feature-title">Versículo do Dia</h3>
-        <p class="feature-desc">Um versículo diferente a cada dia, com datas especiais no calendário cristão. Compartilhe como imagem bonita nas redes sociais.</p>
-        <div class="feature-tags">
-          <span class="tag">Compartilhar imagem</span>
-          <span class="tag">1080×1080px</span>
-        </div>
-      </div>
-
-      <div class="feature-card fade-up">
-        <div class="feature-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-        </svg>
-      </div>
-        <h3 class="feature-title">Devocional Diário</h3>
-        <p class="feature-desc">366 devocionais dos Puritanos para cada dia do ano. Com plano de leitura bíblica e créditos completos da obra.</p>
-        <div class="feature-tags">
-          <span class="tag">Jonathan Edwards</span>
-          <span class="tag">Puritanos</span>
-        </div>
-      </div>
-
-      <div class="feature-card fade-up">
-        <div class="feature-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"/>
-          <path d="m21 21-4.35-4.35"/>
-        </svg>
-      </div>
-        <h3 class="feature-title">Busca Poderosa</h3>
-        <p class="feature-desc">Pesquise por palavra, frase ou referência direta como "Jo 3:16". Salve e compartilhe qualquer versículo encontrado.</p>
-        <div class="feature-tags">
-          <span class="tag">Busca por referência</span>
-          <span class="tag">Busca textual</span>
-        </div>
-      </div>
-
-      <div class="feature-card fade-up">
-        <div class="feature-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-          <path d="M8 12l2.5 2.5L16 9"/>
-        </svg>
-      </div>
-        <h3 class="feature-title">100% Offline</h3>
-        <p class="feature-desc">Toda a Bíblia e os hinários funcionam sem internet. Suas anotações e favoritos ficam salvos localmente no seu dispositivo.</p>
-        <div class="feature-tags">
-          <span class="tag">Sem cadastro</span>
-          <span class="tag">Offline</span>
-          <span class="tag">Privativo</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── COMO INSTALAR ── -->
-  <section class="section">
-    <p class="section-label">Instalação</p>
-    <h2 class="section-title">Simples de instalar</h2>
-
-    <div class="install-steps">
-      <div class="step fade-up">
-        <div class="step-num">1</div>
-        <div class="step-text">
-          <h4>Baixe o APK</h4>
-          <p>Clique no botão "Baixar APK" e aguarde o download no seu Android.</p>
-        </div>
-      </div>
-      <div class="step fade-up">
-        <div class="step-num">2</div>
-        <div class="step-text">
-          <h4>Permita a instalação</h4>
-          <p>Vá em Configurações → Segurança → Fontes desconhecidas e permita.</p>
-        </div>
-      </div>
-      <div class="step fade-up">
-        <div class="step-num">3</div>
-        <div class="step-text">
-          <h4>Abra o arquivo</h4>
-          <p>Toque no APK baixado e confirme a instalação. Pronto!</p>
-        </div>
-      </div>
-      <div class="step fade-up">
-        <div class="step-num">4</div>
-        <div class="step-text">
-          <h4>Atualizações automáticas</h4>
-          <p>O app avisa quando há uma nova versão disponível para download.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── FOOTER ── -->
-  <footer>
-    <div class="footer-title">Cantai</div>
-    <div class="footer-sub">Primeira Igreja Evangélica Batista de Lábrea — Amazonas</div>
-    <div class="footer-credits">
-      Desenvolvido por Natanael Santos da Silva<br/>
-      Versão <span id="footerVersion">1.0.0</span> · Android<br/>
-      <br/>
-      Bíblia: Sociedade Bíblica do Brasil e outros detentores de direitos.<br/>
-      Devocional: VICENTE, Christopher (Org.). Natal: Nadere Reformatie Publicações, 2021.<br/>
-      <br/>
-      <a href="/privacidade.html" style="color: var(--text-muted); text-decoration: underline;">Política de Privacidade</a>
-    </div>
-  </footer>
-
-  <script>
-    // ── Buscar versão atual ──
-    async function carregarVersao() {
-      try {
-        const res = await fetch('/version.json?t=' + Date.now());
-        const data = await res.json();
-        const el = document.getElementById('versionInfo');
-        const footer = document.getElementById('footerVersion');
-        if (el) el.textContent = `Versão ${data.version} · Android · ${data.releaseDate}`;
-        if (footer) footer.textContent = data.version;
-        // Atualizar link do APK se definido
-        const btn = document.getElementById('downloadBtn');
-        if (btn && data.downloadUrl) btn.href = data.downloadUrl;
-      } catch {
-        const el = document.getElementById('versionInfo');
-        if (el) el.textContent = 'Versão 1.0.0 · Android';
+    <style>
+      /* ── Hero ──────────────────────────────────────────── */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 72px 0 96px;
       }
-    }
-    carregarVersao();
 
-    // ── Animações de entrada ──
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      .hero::before {
+        content: '';
+        position: absolute;
+        inset: -20% -10% auto;
+        height: 120%;
+        background:
+          radial-gradient(640px 460px at 78% 22%, rgba(46, 139, 82, 0.42), transparent 70%),
+          radial-gradient(460px 320px at 6% 62%, rgba(201, 151, 58, 0.16), transparent 70%);
+        pointer-events: none;
+      }
+
+      .hero .wrap {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        align-items: center;
+        gap: 56px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 14px 7px 10px;
+        border-radius: 999px;
+        background: var(--gold-soft);
+        box-shadow: inset 0 0 0 1px rgba(201, 151, 58, 0.32);
+        color: var(--gold-2);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+      }
+
+      .eyebrow .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--gold-2);
+        box-shadow: 0 0 0 4px rgba(226, 182, 92, 0.18);
+      }
+
+      .hero h1 {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: clamp(42px, 6vw, 70px);
+        line-height: 1.04;
+        letter-spacing: -1.2px;
+        margin: 22px 0 20px;
+      }
+
+      .hero h1 em {
+        font-style: italic;
+        font-weight: 600;
+        color: var(--gold-2);
+      }
+
+      .hero .lead {
+        font-size: 19px;
+        color: var(--text-2);
+        max-width: 540px;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      .cta-note {
+        margin-top: 14px;
+        font-size: 14px;
+        color: var(--text-3);
+      }
+
+      .trust {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 22px;
+        margin-top: 36px;
+        list-style: none;
+      }
+
+      .trust li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        color: var(--text-2);
+      }
+
+      .trust .icon {
+        color: var(--green-2);
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Aparelhos */
+      .devices {
+        position: relative;
+        height: 640px;
+      }
+
+      .device {
+        position: absolute;
+        width: 300px;
+        padding: 9px;
+        border-radius: 46px;
+        background: linear-gradient(150deg, #2b3c30, #0a110b 45%, #1d2a21);
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.06),
+          0 40px 90px rgba(0, 0, 0, 0.6);
+      }
+
+      .device img {
+        border-radius: 38px;
+        width: 100%;
+        height: auto;
+      }
+
+      .device.back {
+        right: 0;
+        top: 40px;
+        transform: rotate(6deg);
+        opacity: 0.9;
+      }
+
+      .device.front {
+        left: 8%;
+        top: 0;
+        transform: rotate(-4deg);
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.06),
+          0 50px 110px rgba(0, 0, 0, 0.7),
+          0 0 120px rgba(46, 139, 82, 0.22);
+        animation: float 7s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        50% {
+          transform: rotate(-4deg) translateY(-12px);
         }
-      });
-    }, { threshold: 0.1 });
+      }
 
-    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-  </script>
-</body>
+      /* ── Números ───────────────────────────────────────── */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--line);
+        gap: 1px;
+        box-shadow: 0 0 0 1px var(--line);
+      }
+
+      .stat {
+        background: var(--surface);
+        padding: 30px 26px;
+      }
+
+      .stat b {
+        display: block;
+        font-family: var(--serif);
+        font-size: 46px;
+        line-height: 1;
+        color: var(--gold-2);
+        margin-bottom: 8px;
+      }
+
+      .stat span {
+        color: var(--text-2);
+        font-size: 15px;
+      }
+
+      /* ── Seções ────────────────────────────────────────── */
+      .section {
+        padding: 110px 0 0;
+      }
+
+      .section-head {
+        max-width: 680px;
+        margin-bottom: 48px;
+      }
+
+      .kicker {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 2.2px;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+
+      .section h2 {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: clamp(32px, 4.4vw, 48px);
+        line-height: 1.1;
+        letter-spacing: -0.6px;
+        margin: 12px 0 14px;
+      }
+
+      .section-head p {
+        color: var(--text-2);
+        font-size: 18px;
+      }
+
+      /* Bento de recursos */
+      .bento {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 16px;
+      }
+
+      .card {
+        position: relative;
+        grid-column: span 2;
+        padding: 28px;
+        border-radius: var(--radius);
+        background: linear-gradient(180deg, var(--surface-2), var(--surface));
+        box-shadow: inset 0 0 0 1px var(--line);
+        overflow: hidden;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: inset 0 0 0 1px rgba(201, 151, 58, 0.28);
+      }
+
+      .card.wide {
+        grid-column: span 3;
+      }
+
+      .card.feature {
+        grid-column: span 3;
+        grid-row: span 2;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card .badge {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: var(--gold-soft);
+        color: var(--gold-2);
+        box-shadow: inset 0 0 0 1px rgba(201, 151, 58, 0.26);
+        margin-bottom: 18px;
+      }
+
+      .card .badge.green {
+        background: var(--green-soft);
+        color: #5bc184;
+        box-shadow: inset 0 0 0 1px rgba(46, 139, 82, 0.34);
+      }
+
+      .card h3 {
+        font-family: var(--serif);
+        font-size: 23px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 8px;
+      }
+
+      .card p {
+        color: var(--text-2);
+        font-size: 15.5px;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 16px;
+      }
+
+      .tags span {
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 4px 11px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        box-shadow: inset 0 0 0 1px var(--line-strong);
+        color: var(--text-2);
+      }
+
+      .card.feature .shot {
+        position: relative;
+        margin: auto -28px -28px;
+        padding-top: 28px;
+        height: 340px;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+      }
+
+      .card.feature .shot::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: 90px;
+        background: linear-gradient(transparent, var(--surface));
+      }
+
+      .card.feature .shot img {
+        width: 250px;
+        height: auto;
+        align-self: flex-start;
+        border-radius: 30px 30px 0 0;
+        box-shadow:
+          0 0 0 7px #0b130d,
+          0 0 0 8px rgba(255, 255, 255, 0.08),
+          0 30px 60px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Galeria de telas */
+      .gallery {
+        display: flex;
+        gap: 22px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 8px 24px 28px;
+        margin: 0 -24px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--surface-2) transparent;
+      }
+
+      .gallery figure {
+        flex: 0 0 248px;
+        scroll-snap-align: start;
+      }
+
+      .gallery .frame {
+        padding: 7px;
+        border-radius: 38px;
+        background: linear-gradient(150deg, #2b3c30, #0a110b 45%, #1d2a21);
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.06),
+          0 24px 50px rgba(0, 0, 0, 0.5);
+      }
+
+      .gallery img {
+        border-radius: 31px;
+        width: 100%;
+        height: auto;
+      }
+
+      .gallery figcaption {
+        margin-top: 14px;
+        font-size: 15px;
+        color: var(--text-2);
+        text-align: center;
+      }
+
+      .gallery figcaption b {
+        display: block;
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* Privacidade */
+      .privacy {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: center;
+        padding: 56px;
+        border-radius: 30px;
+        background:
+          radial-gradient(420px 300px at 100% 0%, rgba(46, 139, 82, 0.28), transparent 70%),
+          var(--surface);
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+
+      .privacy h2 {
+        margin-top: 12px;
+      }
+
+      .privacy p {
+        color: var(--text-2);
+      }
+
+      .checks {
+        list-style: none;
+        display: grid;
+        gap: 14px;
+      }
+
+      .checks li {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        padding: 16px 18px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.03);
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+
+      .checks .icon {
+        color: #5bc184;
+        margin-top: 2px;
+      }
+
+      .checks b {
+        display: block;
+        font-weight: 600;
+      }
+
+      .checks span {
+        color: var(--text-2);
+        font-size: 15px;
+      }
+
+      .link-arrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 22px;
+        color: var(--gold-2);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .link-arrow:hover .icon {
+        transform: translateX(3px);
+      }
+
+      .link-arrow .icon {
+        transition: transform 0.2s;
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Perguntas */
+      .faq {
+        display: grid;
+        gap: 12px;
+        max-width: 820px;
+      }
+
+      .faq details {
+        border-radius: 18px;
+        background: var(--surface);
+        box-shadow: inset 0 0 0 1px var(--line);
+        transition: box-shadow 0.2s;
+      }
+
+      .faq details[open] {
+        box-shadow: inset 0 0 0 1px rgba(201, 151, 58, 0.3);
+      }
+
+      .faq summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 24px;
+        font-weight: 600;
+        font-size: 17px;
+        border-radius: 18px;
+      }
+
+      .faq summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq summary .icon {
+        color: var(--text-3);
+        transition: transform 0.25s;
+      }
+
+      .faq details[open] summary .icon {
+        transform: rotate(180deg);
+        color: var(--gold-2);
+      }
+
+      .faq details p {
+        padding: 0 24px 22px;
+        color: var(--text-2);
+      }
+
+      /* Chamada final */
+      .final {
+        margin: 110px 0;
+        padding: 72px 32px;
+        text-align: center;
+        border-radius: 32px;
+        background:
+          radial-gradient(500px 280px at 50% 0%, rgba(201, 151, 58, 0.22), transparent 70%),
+          linear-gradient(180deg, var(--surface-2), var(--surface));
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+
+      .final img {
+        width: 84px;
+        height: 84px;
+        margin: 0 auto 24px;
+        border-radius: 22px;
+        box-shadow:
+          0 0 0 1px rgba(201, 151, 58, 0.4),
+          0 18px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      .final h2 {
+        font-family: var(--serif);
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.15;
+        margin-bottom: 12px;
+      }
+
+      .final blockquote {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 19px;
+        color: var(--text-2);
+        margin-bottom: 30px;
+      }
+
+      .final blockquote cite {
+        display: block;
+        margin-top: 6px;
+        font: 600 12px var(--sans);
+        letter-spacing: 2px;
+        color: var(--gold);
+        font-style: normal;
+      }
+
+      .final .cta-row {
+        justify-content: center;
+        margin-top: 0;
+      }
+
+      .credits {
+        margin-top: 18px;
+        font-size: 13px;
+        color: var(--text-3);
+        line-height: 1.7;
+      }
+
+      /* Entrada suave */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (max-width: 980px) {
+        .hero .wrap {
+          grid-template-columns: 1fr;
+        }
+
+        .devices {
+          height: 560px;
+          max-width: 520px;
+          width: 100%;
+          margin: 0 auto;
+        }
+
+        .device {
+          width: 260px;
+        }
+
+        .bento {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .card,
+        .card.wide,
+        .card.feature {
+          grid-column: span 1;
+          grid-row: auto;
+        }
+
+        .card.feature {
+          grid-column: span 2;
+        }
+
+        .privacy {
+          grid-template-columns: 1fr;
+          padding: 36px 28px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .hero {
+          padding: 44px 0 72px;
+        }
+
+        .devices {
+          height: 470px;
+        }
+
+        .device {
+          width: 210px;
+          border-radius: 34px;
+        }
+
+        .device img {
+          border-radius: 27px;
+        }
+
+        .device.front {
+          left: 0;
+        }
+
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .stat b {
+          font-size: 38px;
+        }
+
+        .bento {
+          grid-template-columns: 1fr;
+        }
+
+        .card.feature {
+          grid-column: span 1;
+        }
+
+        .section {
+          padding-top: 84px;
+        }
+
+        .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body data-play="em-breve">
+    <!-- Ícones (Lucide) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></symbol>
+      <symbol id="i-feather" viewBox="0 0 24 24"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z" /><path d="M16 8 2 22" /><path d="M17.5 15H9" /></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4" /><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M3 10h18" /><path d="m9 16 2 2 4-4" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></symbol>
+      <symbol id="i-compare" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3" /><circle cx="6" cy="6" r="3" /><path d="M13 6h3a2 2 0 0 1 2 2v7" /><path d="M11 18H8a2 2 0 0 1-2-2V9" /></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></symbol>
+      <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 18a6 6 0 0 0 0-12v12z" /></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /><path d="M8 21h8M12 17v4" /></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol>
+      <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01" /><path d="M8.5 16.429a5 5 0 0 1 7 0" /><path d="M5 12.859a10 10 0 0 1 5.17-2.69" /><path d="M19 12.859a10 10 0 0 0-2.007-1.523" /><path d="M2 8.82a15 15 0 0 1 4.177-2.643" /><path d="M22 8.82a15 15 0 0 0-11.288-3.764" /><path d="m2 2 20 20" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+      <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m4.9 4.9 14.2 14.2" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" /><path d="M12 18h.01" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></symbol>
+    </svg>
+
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Cantai, página inicial">
+          <img src="/assets/icone-192.png" alt="" width="34" height="34" />
+          Cantai
+        </a>
+        <ul class="nav-links">
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#telas">Telas</a></li>
+          <li><a href="#privacidade">Privacidade</a></li>
+          <li><a href="#perguntas">Perguntas</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="wrap">
+          <div>
+            <span class="eyebrow"><span class="dot"></span>Versão 1.2 · Android</span>
+            <h1>A Palavra e os hinos da igreja, <em>sempre com você</em></h1>
+            <p class="lead">
+              Bíblia em 6 traduções, 1.621 hinos, devocional diário e planos de leitura em um só
+              app — gratuito, sem anúncios e funcionando sem internet.
+            </p>
+
+            <div class="cta-row">
+              <a class="btn btn-primary js-play" href="https://play.google.com/store/apps/details?id=app.cantai.bible">
+                <svg class="icon"><use href="#i-play" /></svg>
+                <span class="btn-stack"><small class="js-play-kicker">Disponível na</small><span class="js-play-label">Google Play</span></span>
+              </a>
+              <a class="btn btn-ghost" href="#recursos">Conhecer o app</a>
+            </div>
+            <p class="cta-note js-play-note"></p>
+
+            <ul class="trust">
+              <li><svg class="icon"><use href="#i-heart" /></svg>Gratuito</li>
+              <li><svg class="icon"><use href="#i-ban" /></svg>Sem anúncios</li>
+              <li><svg class="icon"><use href="#i-wifi-off" /></svg>Funciona offline</li>
+              <li><svg class="icon"><use href="#i-lock" /></svg>Sem cadastro</li>
+            </ul>
+          </div>
+
+          <div class="devices" aria-hidden="true">
+            <div class="device back"><img src="/assets/telas/biblia.webp" alt="" width="600" height="1224" /></div>
+            <div class="device front"><img src="/assets/telas/inicio.webp" alt="" width="600" height="1224" fetchpriority="high" /></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Números -->
+      <div class="wrap">
+        <div class="stats reveal">
+          <div class="stat"><b>6</b><span>traduções da Bíblia</span></div>
+          <div class="stat"><b>1.621</b><span>hinos em 3 hinários</span></div>
+          <div class="stat"><b>366</b><span>devocionais, um por dia</span></div>
+          <div class="stat"><b>3</b><span>planos de leitura</span></div>
+        </div>
+      </div>
+
+      <!-- Recursos -->
+      <section class="section" id="recursos">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="kicker">Recursos</span>
+            <h2>Tudo para o seu tempo com Deus</h2>
+            <p>Feito para o dia a dia e para o culto: leitura confortável, busca rápida e os hinos que a igreja canta.</p>
+          </div>
+
+          <div class="bento">
+            <article class="card feature reveal">
+              <div class="badge"><svg class="icon"><use href="#i-book" /></svg></div>
+              <h3>Bíblia completa</h3>
+              <p>
+                Os 66 livros em seis traduções, com leitura confortável, tamanho de texto ajustável
+                e troca de capítulo com um deslizar. Marque vários versículos e copie, compartilhe
+                como texto ou como imagem, anote ou compare.
+              </p>
+              <div class="tags"><span>ACF</span><span>ARA</span><span>ARC</span><span>NAA</span><span>NVI</span><span>NVT</span></div>
+              <div class="shot"><img src="/assets/telas/biblia.webp" alt="Tela de leitura da Bíblia em João 3" width="600" height="1224" loading="lazy" /></div>
+            </article>
+
+            <article class="card feature reveal">
+              <div class="badge"><svg class="icon"><use href="#i-music" /></svg></div>
+              <h3>Hinários</h3>
+              <p>
+                Cantor Cristão, Harpa Cristã e Novo Cântico. Busque pelo número, título ou trecho da
+                letra; o refrão aparece em destaque e os créditos dos autores ficam no fim do hino.
+              </p>
+              <div class="tags"><span>581 Cantor Cristão</span><span>640 Harpa Cristã</span><span>400 Novo Cântico</span></div>
+              <div class="shot"><img src="/assets/telas/hino.webp" alt="Hino 168, Chuvas de Bênçãos, com refrão em destaque" width="600" height="1224" loading="lazy" /></div>
+            </article>
+
+            <article class="card reveal">
+              <div class="badge"><svg class="icon"><use href="#i-sun" /></svg></div>
+              <h3>Versículo do Dia</h3>
+              <p>Um versículo por dia, com datas especiais como Páscoa e Natal. Compartilhe como uma imagem bonita.</p>
+            </article>
+
+            <article class="card reveal">
+              <div class="badge"><svg class="icon"><use href="#i-feather" /></svg></div>
+              <h3>Devocional diário</h3>
+              <p>Uma reflexão dos puritanos para cada dia do ano, com a passagem bíblica do dia.</p>
+            </article>
+
+            <article class="card reveal">
+              <div class="badge green"><svg class="icon"><use href="#i-calendar" /></svg></div>
+              <h3>Planos de leitura</h3>
+              <p>Bíblia em 1 ano, Novo Testamento em 90 dias e Salmos e Provérbios, com progresso e lembretes.</p>
+            </article>
+
+            <article class="card wide reveal">
+              <div class="badge green"><svg class="icon"><use href="#i-search" /></svg></div>
+              <h3>Busca sem complicação</h3>
+              <p>Digite uma palavra, uma frase ou uma referência como “Jo 3:16”. Acentos não importam: “coracao” encontra “coração”.</p>
+            </article>
+
+            <article class="card wide reveal">
+              <div class="badge green"><svg class="icon"><use href="#i-monitor" /></svg></div>
+              <h3>Modo apresentação</h3>
+              <p>A letra do hino rola sozinha em tela cheia, em velocidade ajustável, e a tela não apaga — ideal para projetar no culto.</p>
+            </article>
+
+            <article class="card reveal">
+              <div class="badge"><svg class="icon"><use href="#i-compare" /></svg></div>
+              <h3>Compare traduções</h3>
+              <p>Veja o mesmo versículo em todas as traduções, lado a lado.</p>
+            </article>
+
+            <article class="card reveal">
+              <div class="badge"><svg class="icon"><use href="#i-bookmark" /></svg></div>
+              <h3>Favoritos e anotações</h3>
+              <p>Guarde versículos e hinos e escreva anotações que valem em qualquer tradução.</p>
+            </article>
+
+            <article class="card reveal">
+              <div class="badge"><svg class="icon"><use href="#i-contrast" /></svg></div>
+              <h3>Claro ou escuro</h3>
+              <p>Tema claro, escuro ou automático, e o tamanho de texto que for melhor para você.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Telas -->
+      <section class="section" id="telas">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="kicker">Telas</span>
+            <h2>Bonito de ver, simples de usar</h2>
+            <p>Deslize para conhecer o app.</p>
+          </div>
+          <div class="gallery reveal" tabindex="0" aria-label="Telas do aplicativo">
+            <figure><div class="frame"><img src="/assets/telas/inicio.webp" alt="Tela inicial com Versículo do Dia e Devocional" width="600" height="1224" loading="lazy" /></div><figcaption><b>Início</b>Versículo e devocional do dia</figcaption></figure>
+            <figure><div class="frame"><img src="/assets/telas/biblia.webp" alt="Leitura da Bíblia" width="600" height="1224" loading="lazy" /></div><figcaption><b>Bíblia</b>Leitura confortável</figcaption></figure>
+            <figure><div class="frame"><img src="/assets/telas/hinarios.webp" alt="Lista de hinários" width="600" height="1224" loading="lazy" /></div><figcaption><b>Hinários</b>Três hinários, 1.621 hinos</figcaption></figure>
+            <figure><div class="frame"><img src="/assets/telas/hino.webp" alt="Hino com refrão destacado" width="600" height="1224" loading="lazy" /></div><figcaption><b>Hino</b>Refrão em destaque</figcaption></figure>
+            <figure><div class="frame"><img src="/assets/telas/comparar.webp" alt="Comparação de traduções de João 3:16" width="600" height="1224" loading="lazy" /></div><figcaption><b>Comparar</b>Todas as traduções</figcaption></figure>
+            <figure><div class="frame"><img src="/assets/telas/plano.webp" alt="Plano Novo Testamento em 90 Dias" width="600" height="1224" loading="lazy" /></div><figcaption><b>Planos</b>Leitura dia a dia</figcaption></figure>
+            <figure><div class="frame"><img src="/assets/telas/tema-claro.webp" alt="Leitura da Bíblia no tema claro" width="600" height="1224" loading="lazy" /></div><figcaption><b>Tema claro</b>Do seu jeito</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacidade -->
+      <section class="section" id="privacidade">
+        <div class="wrap">
+          <div class="privacy reveal">
+            <div>
+              <span class="kicker">Privacidade</span>
+              <h2>Seus dados ficam no seu celular</h2>
+              <p>
+                O Cantai não tem cadastro, não usa anúncios nem ferramentas de rastreamento. Seu nome,
+                favoritos, anotações e progresso de leitura nunca saem do aparelho.
+              </p>
+              <a class="link-arrow" href="/privacidade.html">Ler a política de privacidade<svg class="icon"><use href="#i-arrow" /></svg></a>
+            </div>
+            <ul class="checks">
+              <li><svg class="icon"><use href="#i-shield" /></svg><div><b>Nada é coletado</b><span>Nenhum dado pessoal é enviado a servidores.</span></div></li>
+              <li><svg class="icon"><use href="#i-phone" /></svg><div><b>Tudo salvo localmente</b><span>Favoritos, anotações e planos ficam só no aparelho.</span></div></li>
+              <li><svg class="icon"><use href="#i-bell" /></svg><div><b>Lembretes no próprio celular</b><span>As notificações são agendadas no aparelho, sem servidor.</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Perguntas -->
+      <section class="section" id="perguntas">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="kicker">Perguntas</span>
+            <h2>Perguntas frequentes</h2>
+          </div>
+          <div class="faq reveal">
+            <details>
+              <summary>O Cantai é gratuito mesmo?<svg class="icon"><use href="#i-chevron" /></svg></summary>
+              <p>Sim. Não há anúncios, assinatura nem recursos pagos. O app é mantido de forma voluntária; quem quiser pode apoiar pela tela “Apoiar” dentro do app.</p>
+            </details>
+            <details>
+              <summary>Precisa de internet?<svg class="icon"><use href="#i-chevron" /></svg></summary>
+              <p>Não. A Bíblia, os hinários, o devocional e os planos funcionam totalmente offline. A internet só é usada, quando disponível, para carregar a foto de fundo do Versículo do Dia.</p>
+            </details>
+            <details>
+              <summary>Quais traduções da Bíblia estão disponíveis?<svg class="icon"><use href="#i-chevron" /></svg></summary>
+              <p>Almeida Corrigida Fiel (ACF), Almeida Revista e Atualizada (ARA), Almeida Revista e Corrigida (ARC), Nova Almeida Atualizada (NAA), Nova Versão Internacional (NVI) e Nova Versão Transformadora (NVT).</p>
+            </details>
+            <details>
+              <summary>Quais hinários fazem parte do app?<svg class="icon"><use href="#i-chevron" /></svg></summary>
+              <p>Cantor Cristão (581 hinos), Harpa Cristã (640 hinos) e Novo Cântico (400 hinos), com busca por número, título ou trecho da letra.</p>
+            </details>
+            <details>
+              <summary>Tem versão para iPhone?<svg class="icon"><use href="#i-chevron" /></svg></summary>
+              <p>Por enquanto o Cantai está disponível apenas para Android.</p>
+            </details>
+            <details>
+              <summary>Encontrei um erro ou tenho uma sugestão. Como aviso?<svg class="icon"><use href="#i-chevron" /></svg></summary>
+              <p>Escreva para <a href="mailto:natanaelsantos.tech@gmail.com?subject=Cantai">natanaelsantos.tech@gmail.com</a>. Toda sugestão é bem-vinda — inclusive correções em letras de hinos.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chamada final -->
+      <div class="wrap">
+        <section class="final reveal">
+          <img src="/assets/icone-192.png" alt="Ícone do Cantai" width="84" height="84" loading="lazy" />
+          <h2>Leve a Palavra e os hinos com você</h2>
+          <blockquote>“Cantai ao Senhor um cântico novo.”<cite>SALMOS 96:1</cite></blockquote>
+          <div class="cta-row">
+            <a class="btn btn-primary js-play" href="https://play.google.com/store/apps/details?id=app.cantai.bible">
+              <svg class="icon"><use href="#i-play" /></svg>
+              <span class="btn-stack"><small class="js-play-kicker">Disponível na</small><span class="js-play-label">Google Play</span></span>
+            </a>
+          </div>
+          <p class="cta-note js-play-note"></p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href="/"><img src="/assets/icone-192.png" alt="" width="34" height="34" />Cantai</a>
+            <p class="credits">
+              Bíblia, hinários e devocional diário. Um projeto independente, nascido na Primeira
+              Igreja Evangélica Batista de Lábrea, Amazonas, feito como serviço à Igreja e para a
+              glória de Deus.
+            </p>
+          </div>
+          <div>
+            <h4>Cantai</h4>
+            <ul>
+              <li><a href="#recursos">Recursos</a></li>
+              <li><a href="#telas">Telas</a></li>
+              <li><a href="/privacidade.html">Política de privacidade</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contato</h4>
+            <ul>
+              <li><a href="mailto:natanaelsantos.tech@gmail.com?subject=Cantai">natanaelsantos.tech@gmail.com</a></li>
+              <li><a href="https://wa.me/5592986218053" rel="noopener">WhatsApp (92) 98621-8053</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="credits">
+          Textos bíblicos: Sociedade Bíblica do Brasil e demais detentores dos direitos de cada
+          tradução. Devocional: VICENTE, Christopher (org.), Nadere Reformatie Publicações, 2021.
+          Hinários reproduzidos para uso devocional; os direitos pertencem aos respectivos
+          detentores. Fotos do Versículo do Dia: Unsplash.
+        </p>
+        <div class="footer-bottom">
+          <span>© 2026 Cantai · Desenvolvido por Natanael Santos da Silva</span>
+          <span>Google Play é uma marca da Google LLC.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Estado da Google Play: troque data-play no <body> para "publicado" quando o app estiver público.
+      (function () {
+        var publicado = document.body.dataset.play === 'publicado';
+        if (publicado) return;
+        document.querySelectorAll('.js-play').forEach(function (a) {
+          a.removeAttribute('href');
+          a.setAttribute('aria-disabled', 'true');
+          a.setAttribute('role', 'link');
+        });
+        document.querySelectorAll('.js-play-kicker').forEach(function (el) {
+          el.textContent = 'Em breve na';
+        });
+        document.querySelectorAll('.js-play-note').forEach(function (el) {
+          el.textContent = 'O Cantai está em fase final de revisão na Google Play.';
+        });
+      })();
+
+      // Animação de entrada
+      (function () {
+        var els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach(function (el) { el.classList.add('visible'); });
+          return;
+        }
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+        );
+        els.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+  </body>
 </html>
