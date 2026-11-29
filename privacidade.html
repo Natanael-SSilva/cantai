@@ -1,216 +1,490 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Política de Privacidade — Cantai</title>
-  <meta name="description" content="Política de Privacidade do aplicativo Cantai." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --verde:      #0A1A0E;
-      --verde-card: #0F2518;
-      --gold:       #C9973A;
-      --text:       #EAF0EA;
-      --text-muted: #6B8A6B;
-      --text-faint: #3A503A;
-      --border:     rgba(255,255,255,0.06);
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--verde);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 16px;
-      line-height: 1.75;
-    }
-    nav {
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 14px;
-      transition: color 0.2s;
-    }
-    nav a:hover { color: var(--text); }
-    nav .sep { color: var(--text-faint); }
-    nav .brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--gold);
-    }
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 60px 24px 100px;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid rgba(201,151,58,0.3);
-      padding: 4px 12px;
-      border-radius: 100px;
-      margin-bottom: 20px;
-    }
-    h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(36px, 7vw, 52px);
-      font-weight: 700;
-      line-height: 1.1;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-    .meta {
-      font-size: 13px;
-      color: var(--text-faint);
-      margin-bottom: 48px;
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--border);
-    }
-    h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
-      font-weight: 600;
-      color: var(--text);
-      margin-top: 48px;
-      margin-bottom: 16px;
-    }
-    p { color: #C8D8C8; margin-bottom: 16px; }
-    ul { list-style: none; margin-bottom: 16px; padding: 0; }
-    ul li {
-      color: #C8D8C8;
-      padding: 6px 0 6px 20px;
-      position: relative;
-    }
-    ul li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      color: var(--gold);
-      opacity: 0.6;
-    }
-    .highlight {
-      background: var(--verde-card);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--gold);
-      border-radius: 8px;
-      padding: 20px 24px;
-      margin: 24px 0;
-    }
-    .highlight p { margin: 0; color: var(--text); font-weight: 500; }
-    a { color: var(--gold); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    footer {
-      text-align: center;
-      padding: 40px 24px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--text-faint);
-    }
-    footer a { color: var(--text-muted); }
-  </style>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Política de Privacidade — Cantai</title>
+    <meta name="description" content="Política de Privacidade do aplicativo Cantai — Bíblia & Hinários." />
+    <meta name="theme-color" content="#070f09" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/site.css" />
 
-  <nav>
-    <a href="/" class="brand">Cantai</a>
-    <span class="sep">›</span>
-    <a href="/privacidade.html">Política de Privacidade</a>
-  </nav>
+    <style>
+      .doc-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 72px 0 40px;
+        border-bottom: 1px solid var(--line);
+      }
 
-  <div class="container">
-    <span class="badge">Legal</span>
-    <h1>Política de Privacidade</h1>
-    <p class="meta">Última atualização: 24 de maio de 2026 &nbsp;·&nbsp; Aplicativo Cantai para Android · Versão 1.1.0</p>
+      .doc-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(520px 300px at 85% 0%, rgba(46, 139, 82, 0.32), transparent 70%);
+        pointer-events: none;
+      }
 
-    <div class="highlight">
-      <p>O Cantai não coleta, não armazena e não compartilha nenhum dado pessoal dos seus usuários em servidores externos. Todo o conteúdo gerado por você — nome, anotações, favoritos e histórico de leitura — fica armazenado exclusivamente no seu próprio dispositivo.</p>
-    </div>
+      .doc-hero .wrap {
+        position: relative;
+        max-width: 1060px;
+      }
 
-    <h2>1. Sobre o aplicativo</h2>
-    <p>O <strong>Cantai</strong> é um aplicativo gratuito, sem fins lucrativos, desenvolvido para uso religioso. O app oferece Bíblia Sagrada em 7 versões, hinários (Cantor Cristão, Harpa Cristã e Novo Cântico), Versículo do Dia, Devocional Diário e Planos de Leitura — tudo offline, sem anúncios e sem coleta de dados.</p>
+      .kicker {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 2.2px;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
 
-    <h2>2. Nome do usuário</h2>
-    <p>Na primeira abertura do aplicativo, o Cantai solicita seu primeiro nome para personalizar a experiência. Esse nome é salvo <strong>apenas no seu dispositivo</strong> e nunca é transmitido a nenhum servidor. Ele pode ser removido desinstalando o aplicativo.</p>
+      .doc-hero h1 {
+        font-family: var(--serif);
+        font-size: clamp(38px, 6vw, 58px);
+        line-height: 1.08;
+        letter-spacing: -0.8px;
+        margin: 12px 0 16px;
+      }
 
-    <h2>3. Dados que NÃO coletamos</h2>
-    <p>O Cantai <strong>não coleta</strong> nenhuma das seguintes informações:</p>
-    <ul>
-      <li>E-mail, telefone ou qualquer dado de identificação pessoal além do nome fornecido voluntariamente</li>
-      <li>Localização geográfica</li>
-      <li>Hábitos de leitura ou histórico enviados a servidores</li>
-      <li>Dados de contatos, câmera ou microfone</li>
-      <li>Informações de pagamento (o app é 100% gratuito)</li>
-    </ul>
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
 
-    <h2>4. Dados armazenados localmente</h2>
-    <p>As informações abaixo são salvas <strong>apenas no seu dispositivo</strong>, nunca enviadas a nenhum servidor:</p>
-    <ul>
-      <li>Primeiro nome fornecido no onboarding</li>
-      <li>Versículos marcados como favoritos</li>
-      <li>Hinos marcados como favoritos</li>
-      <li>Anotações pessoais nos versículos</li>
-      <li>Histórico de leitura da Bíblia</li>
-      <li>Progresso nos planos de leitura</li>
-      <li>Preferências de versão bíblica e tamanho de fonte</li>
-      <li>Configurações de notificações</li>
-    </ul>
-    <p>Todos esses dados ficam no armazenamento interno do seu celular e são removidos automaticamente ao desinstalar o aplicativo.</p>
+      .meta span {
+        font-size: 13.5px;
+        font-weight: 500;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        box-shadow: inset 0 0 0 1px var(--line-strong);
+        color: var(--text-2);
+      }
 
-    <h2>5. Serviços de terceiros</h2>
-    <p>O Cantai utiliza os seguintes serviços externos de forma anônima:</p>
-    <ul>
-      <li><strong>Unsplash</strong> — para buscar imagens de paisagem exibidas no cartão do Versículo do Dia. A requisição é feita anonimamente, sem envio de dados pessoais. Política: <a href="https://unsplash.com/privacy" target="_blank">unsplash.com/privacy</a></li>
-      <li><strong>GitHub / Vercel</strong> — para verificar se há uma nova versão do app disponível, consultando apenas um arquivo público de versão. Nenhum dado pessoal é enviado. Política: <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">GitHub Privacy</a></li>
-    </ul>
+      .doc {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 56px;
+        max-width: 1060px;
+        padding-top: 48px;
+        padding-bottom: 96px;
+      }
 
-    <h2>6. Notificações</h2>
-    <p>O Cantai pode enviar notificações locais diárias com o Versículo do Dia, o Devocional Diário e lembretes de planos de leitura, caso o usuário conceda essa permissão. Essas notificações são geradas inteiramente no dispositivo — nenhum servidor externo é envolvido. A permissão pode ser revogada a qualquer momento nas configurações do Android ou na tela de Notificações dentro do app.</p>
+      .toc {
+        position: sticky;
+        top: 96px;
+        align-self: start;
+        font-size: 14.5px;
+      }
 
-    <h2>7. Permissões solicitadas</h2>
-    <p>O app pode solicitar as seguintes permissões do Android:</p>
-    <ul>
-      <li><strong>Notificações</strong> — para enviar lembretes diários do versículo, devocional e planos de leitura</li>
-      <li><strong>Armazenamento</strong> — para salvar imagens do versículo ao compartilhar</li>
-      <li><strong>Internet</strong> — para buscar imagens de fundo (Unsplash) e verificar atualizações</li>
-      <li><strong>Agendar alarmes exatos</strong> — para que as notificações disparem no horário configurado pelo usuário</li>
-    </ul>
-    <p>Nenhuma permissão sensível (câmera, microfone, localização, contatos) é solicitada.</p>
+      .toc h2 {
+        font: 600 12px var(--sans);
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: var(--text-3);
+        margin-bottom: 12px;
+      }
 
-    <h2>8. Crianças</h2>
-    <p>O Cantai não é direcionado a crianças menores de 13 anos e não coleta qualquer dado de menores de forma intencional. O conteúdo do aplicativo é de natureza religiosa e adequado para todas as idades.</p>
+      .toc ol {
+        list-style: none;
+        display: grid;
+        gap: 2px;
+        counter-reset: toc;
+      }
 
-    <h2>9. Alterações nesta política</h2>
-    <p>Eventuais alterações nesta Política de Privacidade serão publicadas nesta página com a data de atualização. Recomendamos que você a consulte periodicamente.</p>
+      .toc a {
+        display: block;
+        padding: 6px 10px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--text-2);
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
 
-    <h2>10. Contato</h2>
-    <p>Dúvidas, solicitações ou sugestões relacionadas à privacidade podem ser enviadas para:</p>
-    <ul>
-      <li>E-mail: <a href="mailto:natanaelsantos.tech@gmail.com">natanaelsantos.tech@gmail.com</a></li>
-      <li>WhatsApp: <a href="https://wa.me/5592986218053">(92) 98621-8053</a></li>
-    </ul>
+      .toc a:hover {
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+      }
 
-    <div class="highlight" style="margin-top: 48px;">
-      <p>Esta política está em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018) e com as Políticas do Google Play.</p>
-    </div>
-  </div>
+      .summary {
+        display: flex;
+        gap: 18px;
+        padding: 24px 26px;
+        border-radius: 20px;
+        background: linear-gradient(180deg, rgba(46, 139, 82, 0.16), rgba(46, 139, 82, 0.06));
+        box-shadow: inset 0 0 0 1px rgba(46, 139, 82, 0.34);
+        margin-bottom: 40px;
+      }
 
-  <footer>
-    <a href="/">← Voltar para o Cantai</a><br><br>
-    © 2026 Cantai · Desenvolvido por Natanael Santos da Silva
-  </footer>
+      .summary .icon {
+        width: 26px;
+        height: 26px;
+        color: #5bc184;
+        margin-top: 2px;
+      }
 
-</body>
+      .summary p {
+        color: var(--text);
+        font-weight: 500;
+        font-size: 17px;
+      }
+
+      article section {
+        scroll-margin-top: 92px;
+        padding-bottom: 36px;
+      }
+
+      article h2 {
+        font-family: var(--serif);
+        font-size: 26px;
+        line-height: 1.25;
+        margin-bottom: 12px;
+      }
+
+      article h2 small {
+        font: 600 14px var(--sans);
+        color: var(--gold);
+        margin-right: 10px;
+        letter-spacing: 1px;
+      }
+
+      article p {
+        color: var(--text-2);
+        margin-bottom: 14px;
+      }
+
+      article strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      article a {
+        color: var(--gold-2);
+        text-underline-offset: 3px;
+      }
+
+      .list {
+        list-style: none;
+        display: grid;
+        gap: 10px;
+        margin: 6px 0 16px;
+      }
+
+      .list li {
+        position: relative;
+        padding: 14px 18px 14px 46px;
+        border-radius: 14px;
+        background: var(--surface);
+        box-shadow: inset 0 0 0 1px var(--line);
+        color: var(--text-2);
+        font-size: 15.5px;
+      }
+
+      .list li .icon {
+        position: absolute;
+        left: 16px;
+        top: 16px;
+        width: 18px;
+        height: 18px;
+      }
+
+      .list.yes .icon {
+        color: #5bc184;
+      }
+
+      .list.no .icon {
+        color: #e07a6a;
+      }
+
+      .table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin: 6px 0 16px;
+        font-size: 15px;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+
+      .table th,
+      .table td {
+        text-align: left;
+        padding: 12px 16px;
+        vertical-align: top;
+      }
+
+      .table th {
+        background: var(--surface-2);
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .table td {
+        color: var(--text-2);
+        border-top: 1px solid var(--line);
+      }
+
+      .table td:first-child {
+        color: var(--text);
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      @media (max-width: 860px) {
+        .doc {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+
+        .toc {
+          position: static;
+        }
+
+        .toc ol {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .toc ol {
+          grid-template-columns: 1fr;
+        }
+
+        .table td:first-child {
+          white-space: normal;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol>
+    </svg>
+
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Cantai, página inicial">
+          <img src="/assets/icone-192.png" alt="" width="34" height="34" />
+          Cantai
+        </a>
+        <ul class="nav-links">
+          <li><a href="/">Início</a></li>
+          <li><a href="/#recursos">Recursos</a></li>
+          <li><a href="mailto:natanaelsantos.tech@gmail.com?subject=Privacidade%20Cantai">Contato</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <div class="doc-hero">
+        <div class="wrap">
+          <span class="kicker">Documento legal</span>
+          <h1>Política de Privacidade</h1>
+          <div class="meta">
+            <span>Última atualização: 29 de novembro de 2026</span>
+            <span>App Cantai para Android · versão 1.2.0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap doc">
+        <nav class="toc" aria-label="Índice">
+          <h2>Nesta página</h2>
+          <ol>
+            <li><a href="#sobre">1. Sobre o app</a></li>
+            <li><a href="#coleta">2. O que não coletamos</a></li>
+            <li><a href="#local">3. Dados no aparelho</a></li>
+            <li><a href="#internet">4. Uso da internet</a></li>
+            <li><a href="#notificacoes">5. Notificações</a></li>
+            <li><a href="#permissoes">6. Permissões</a></li>
+            <li><a href="#exclusao">7. Exclusão dos dados</a></li>
+            <li><a href="#criancas">8. Crianças</a></li>
+            <li><a href="#lgpd">9. Seus direitos</a></li>
+            <li><a href="#alteracoes">10. Alterações</a></li>
+            <li><a href="#contato">11. Contato</a></li>
+          </ol>
+        </nav>
+
+        <article>
+          <div class="summary">
+            <svg class="icon"><use href="#i-shield" /></svg>
+            <p>
+              Em resumo: o Cantai não coleta, não vende e não compartilha dados pessoais. Não há
+              cadastro, anúncios nem ferramentas de rastreamento. Tudo o que você cria no app fica
+              guardado somente no seu aparelho.
+            </p>
+          </div>
+
+          <section id="sobre">
+            <h2><small>01</small>Sobre o aplicativo</h2>
+            <p>
+              O <strong>Cantai — Bíblia & Hinários</strong> (pacote <code>app.cantai.bible</code>) é
+              um aplicativo gratuito e sem fins lucrativos para Android, desenvolvido por Natanael
+              Santos da Silva. Ele reúne a Bíblia em seis traduções, os hinários Cantor Cristão,
+              Harpa Cristã e Novo Cântico, Versículo do Dia, devocional diário e planos de leitura.
+              O conteúdo vem dentro do próprio app e funciona sem internet.
+            </p>
+          </section>
+
+          <section id="coleta">
+            <h2><small>02</small>O que não coletamos</h2>
+            <p>O Cantai não possui servidor próprio e <strong>não coleta</strong>:</p>
+            <ul class="list no">
+              <li><svg class="icon"><use href="#i-x" /></svg>Nome, e-mail, telefone ou qualquer cadastro</li>
+              <li><svg class="icon"><use href="#i-x" /></svg>Localização, contatos, fotos, câmera ou microfone</li>
+              <li><svg class="icon"><use href="#i-x" /></svg>Histórico de leitura, favoritos ou anotações</li>
+              <li><svg class="icon"><use href="#i-x" /></svg>Identificador de publicidade ou dados para anúncios</li>
+              <li><svg class="icon"><use href="#i-x" /></svg>Estatísticas de uso ou relatórios de erros enviados a terceiros</li>
+              <li><svg class="icon"><use href="#i-x" /></svg>Dados de pagamento — o app é totalmente gratuito</li>
+            </ul>
+          </section>
+
+          <section id="local">
+            <h2><small>03</small>Dados guardados no seu aparelho</h2>
+            <p>
+              Para funcionar, o app salva algumas informações <strong>apenas no armazenamento
+              interno do seu celular</strong>. Elas nunca são enviadas a nenhum servidor:
+            </p>
+            <ul class="list yes">
+              <li><svg class="icon"><use href="#i-check" /></svg>Primeiro nome, se você decidir informá-lo na primeira abertura (é opcional), usado só na saudação da tela inicial</li>
+              <li><svg class="icon"><use href="#i-check" /></svg>Versículos e hinos favoritos</li>
+              <li><svg class="icon"><use href="#i-check" /></svg>Anotações pessoais nos versículos</li>
+              <li><svg class="icon"><use href="#i-check" /></svg>Última posição de leitura da Bíblia</li>
+              <li><svg class="icon"><use href="#i-check" /></svg>Planos de leitura iniciados, capítulos lidos e planos concluídos</li>
+              <li><svg class="icon"><use href="#i-check" /></svg>Preferências: tradução, tema claro ou escuro, tamanho do texto e horários dos lembretes</li>
+            </ul>
+          </section>
+
+          <section id="internet">
+            <h2><small>04</small>Uso da internet</h2>
+            <p>
+              A Bíblia, os hinários, o devocional e os planos funcionam offline. A internet é usada
+              em um único recurso: <strong>a foto de fundo do Versículo do Dia</strong>, obtida do
+              serviço <strong>Unsplash</strong>.
+            </p>
+            <table class="table">
+              <thead>
+                <tr><th>Serviço</th><th>Para quê</th><th>O que é enviado</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Unsplash</td>
+                  <td>Buscar e exibir uma foto de paisagem para o Versículo do Dia e registrar o uso da foto, como exigem as regras do Unsplash para dar crédito ao fotógrafo.</td>
+                  <td>Apenas um tema genérico de imagem (por exemplo, “montanhas”). Nenhum dado seu é incluído. Como em qualquer acesso à internet, o Unsplash recebe tecnicamente o endereço IP da conexão.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              Política de privacidade do Unsplash:
+              <a href="https://unsplash.com/privacy" target="_blank" rel="noopener">unsplash.com/privacy</a>.
+              Sem internet, o Versículo do Dia aparece normalmente, com um fundo sólido.
+            </p>
+            <p>
+              Ao compartilhar um versículo ou hino, o Cantai abre a tela de compartilhamento do
+              Android; o conteúdo só vai para o app que <strong>você</strong> escolher.
+            </p>
+          </section>
+
+          <section id="notificacoes">
+            <h2><small>05</small>Notificações</h2>
+            <p>
+              Se você permitir, o Cantai envia lembretes do Versículo do Dia, do devocional e da
+              leitura dos planos. Os lembretes são <strong>agendados no próprio aparelho</strong>,
+              sem servidor externo e sem token de notificação. Você pode desligá-los a qualquer
+              momento em Mais › Notificações, no app, ou nas configurações do Android.
+            </p>
+          </section>
+
+          <section id="permissoes">
+            <h2><small>06</small>Permissões do Android</h2>
+            <table class="table">
+              <thead>
+                <tr><th>Permissão</th><th>Uso</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Notificações</td><td>Exibir os lembretes que você ativar.</td></tr>
+                <tr><td>Internet</td><td>Carregar a foto de fundo do Versículo do Dia.</td></tr>
+                <tr><td>Estado da rede</td><td>Saber se há conexão antes de buscar a foto do Versículo do Dia.</td></tr>
+                <tr><td>Inicialização do aparelho</td><td>Manter os lembretes agendados depois que o celular é reiniciado.</td></tr>
+                <tr><td>Armazenamento</td><td>Declarada por uma biblioteca do Expo em versões antigas do Android. O Cantai não a solicita e não lê nem grava seus arquivos; as imagens compartilhadas usam apenas a pasta temporária do próprio app.</td></tr>
+              </tbody>
+            </table>
+            <p>
+              O Cantai não solicita acesso a câmera, microfone, localização, contatos, fotos ou
+              alarmes exatos.
+            </p>
+          </section>
+
+          <section id="exclusao">
+            <h2><small>07</small>Como apagar seus dados</h2>
+            <p>
+              Como tudo fica no aparelho, você tem controle total: remova favoritos e anotações
+              dentro do próprio app, apague os dados em Configurações › Apps › Cantai ›
+              Armazenamento › Limpar dados, ou simplesmente desinstale o app. Não existe cópia em
+              nenhum servidor para ser excluída.
+            </p>
+          </section>
+
+          <section id="criancas">
+            <h2><small>08</small>Crianças</h2>
+            <p>
+              O conteúdo do Cantai é religioso e adequado para todas as idades. Como o app não
+              coleta dados de nenhum usuário, também não coleta dados de crianças.
+            </p>
+          </section>
+
+          <section id="lgpd">
+            <h2><small>09</small>Seus direitos (LGPD)</h2>
+            <p>
+              Esta política segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018) e as
+              políticas do Google Play. Como o Cantai não trata dados pessoais fora do seu
+              aparelho, não há dados em nosso poder para acessar, corrigir, transferir ou excluir.
+              Ainda assim, qualquer dúvida pode ser enviada pelos canais abaixo.
+            </p>
+          </section>
+
+          <section id="alteracoes">
+            <h2><small>10</small>Alterações nesta política</h2>
+            <p>
+              Se o funcionamento do app mudar de forma que afete a privacidade, esta página será
+              atualizada antes, com nova data no topo.
+            </p>
+          </section>
+
+          <section id="contato">
+            <h2><small>11</small>Contato</h2>
+            <p>Responsável: Natanael Santos da Silva — Lábrea, Amazonas, Brasil.</p>
+            <ul class="list yes">
+              <li><svg class="icon"><use href="#i-check" /></svg>E-mail: <a href="mailto:natanaelsantos.tech@gmail.com?subject=Privacidade%20Cantai">natanaelsantos.tech@gmail.com</a></li>
+              <li><svg class="icon"><use href="#i-check" /></svg>WhatsApp: <a href="https://wa.me/5592986218053" rel="noopener">(92) 98621-8053</a></li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-bottom" style="margin-top: 0; border-top: 0; padding-top: 0">
+          <a href="/" style="display: inline-flex; align-items: center; gap: 8px"><svg class="icon" style="width: 18px; height: 18px"><use href="#i-arrow-left" /></svg>Voltar para o Cantai</a>
+          <span>© 2026 Cantai · Desenvolvido por Natanael Santos da Silva</span>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>
