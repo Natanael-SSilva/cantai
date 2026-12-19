@@ -1,0 +1,76 @@
+{
+  "semana": "2026-W51",
+  "geradoEm": "2026-12-19T19:16:36.421Z",
+  "fotos": [
+    {
+      "tema": "mountains sunrise",
+      "id": "n2QqYXGyuRo",
+      "url": "https://images.unsplash.com/photo-1622389083482-1bae9a902ad4?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTR8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#262626",
+      "descricao": "black and white mountains under cloudy sky",
+      "autor": "Sven Pieren",
+      "autorUrl": "https://unsplash.com/@sven_pieren?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/black-and-white-mountains-under-cloudy-sky-n2QqYXGyuRo?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "forest light",
+      "id": "fE5K30bcjHI",
+      "url": "https://images.unsplash.com/photo-1573095668801-2b072dba34b3?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTR8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#262626",
+      "descricao": "silhouette photography of forest",
+      "autor": "Diana Roberts",
+      "autorUrl": "https://unsplash.com/@avia5?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/silhouette-photography-of-forest-fE5K30bcjHI?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "ocean waves sunset",
+      "id": "9IbiYcv7xg4",
+      "url": "https://images.unsplash.com/photo-1575310786127-0468f1df1d31?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTR8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#262626",
+      "descricao": "a red and black sky over a body of water",
+      "autor": "Rick Monteiro",
+      "autorUrl": "https://unsplash.com/@rickmontii?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/a-red-and-black-sky-over-a-body-of-water-9IbiYcv7xg4?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "field flowers sky",
+      "id": "IOwVxED6LMo",
+      "url": "https://images.unsplash.com/photo-1595546560906-89c5df85a8d9?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTV8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#c0c0c0",
+      "descricao": "yellow flower field under white clouds during daytime",
+      "autor": "Elliott Matthews",
+      "autorUrl": "https://unsplash.com/@elliottmatthews?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/yellow-flower-field-under-white-clouds-during-daytime-IOwVxED6LMo?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "lake reflection mountain",
+      "id": "le8NCVylnB0",
+      "url": "https://images.unsplash.com/photo-1543571964-fb57cffd3fca?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTV8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#c0d9f3",
+      "descricao": "two persons standing on dock during daytime",
+      "autor": "Alberto Bianchini",
+      "autorUrl": "https://unsplash.com/@theblanko?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/two-persons-standing-on-dock-during-daytime-le8NCVylnB0?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "waterfall nature",
+      "id": "HLFAfHGUCyQ",
+      "url": "https://images.unsplash.com/photo-1630323825683-d114886056e7?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTZ8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#d9d9d9",
+      "descricao": "waterfalls on green and brown mountain",
+      "autor": "Héloïse Delbos",
+      "autorUrl": "https://unsplash.com/@hello_wizz?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/waterfalls-on-green-and-brown-mountain-HLFAfHGUCyQ?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "golden hour meadow",
+      "id": "rq9syR9wk_E",
+      "url": "https://images.unsplash.com/photo-1573634707811-cee212dbfb4c?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTZ8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#262626",
+      "descricao": "cows on hill",
+      "autor": "Delia Giandeini",
+      "autorUrl": "https://unsplash.com/@dels?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/cows-on-hill-rq9syR9wk_E?utm_source=cantai&utm_medium=referral"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "semana": "2026-W53",
+  "geradoEm": "2026-12-19T19:16:38.730Z",
+  "fotos": [
+    {
+      "tema": "mountains sunrise",
+      "id": "HkLWqEK1tYs",
+      "url": "https://images.unsplash.com/photo-1554099380-bcc668e106d6?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTd8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#738c8c",
+      "descricao": "aerial photography of mountain covered with fogs",
+      "autor": "Chirag Saini",
+      "autorUrl": "https://unsplash.com/@chirag14?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/aerial-photography-of-mountain-covered-with-fogs-HkLWqEK1tYs?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "forest light",
+      "id": "CCbix8kmytc",
+      "url": "https://images.unsplash.com/photo-1590160447202-33f1b8f037cd?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTd8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#262626",
+      "descricao": "bare trees covered with snow",
+      "autor": "Andrey Svistunov",
+      "autorUrl": "https://unsplash.com/@svistal13?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/bare-trees-covered-with-snow-CCbix8kmytc?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "ocean waves sunset",
+      "id": "gouyoPWVq9I",
+      "url": "https://images.unsplash.com/photo-1578726630026-caa5ad379e1d?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTd8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#260c0c",
+      "descricao": "silhouette of man standing beside seashore",
+      "autor": "Sergey Chuprin",
+      "autorUrl": "https://unsplash.com/@creati8e?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/silhouette-of-man-standing-beside-seashore-gouyoPWVq9I?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "field flowers sky",
+      "id": "4di77O4iA-8",
+      "url": "https://images.unsplash.com/photo-1541595710917-786e622215a7?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTh8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#598ca6",
+      "descricao": "focus photography of pink flower",
+      "autor": "TOMOKO UJI",
+      "autorUrl": "https://unsplash.com/@ujitomo?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/focus-photography-of-pink-flower-4di77O4iA-8?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "lake reflection mountain",
+      "id": "DEnuB_zok9M",
+      "url": "https://images.unsplash.com/photo-1464852045489-bccb7d17fe39?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTh8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#0c2626",
+      "descricao": "snow-covered mountain near lake under blue sky",
+      "autor": "fynn",
+      "autorUrl": "https://unsplash.com/@fynn_it?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/snow-covered-mountain-near-lake-under-blue-sky-DEnuB_zok9M?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "waterfall nature",
+      "id": "dgrdO5HdZ04",
+      "url": "https://images.unsplash.com/photo-1632573516507-ad5967d0e3a9?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTh8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#c0c0d9",
+      "descricao": "a large waterfall with a man standing on top of it",
+      "autor": "Philipp Ollmann",
+      "autorUrl": "https://unsplash.com/@ollmph?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/a-large-waterfall-with-a-man-standing-on-top-of-it-dgrdO5HdZ04?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "golden hour meadow",
+      "id": "jkdxCa0n1Mg",
+      "url": "https://images.unsplash.com/photo-1628166485268-fe37083c7bf0?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTh8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#26260c",
+      "descricao": "white flowers in tilt shift lens",
+      "autor": "Katarzyna Korobczuk",
+      "autorUrl": "https://unsplash.com/@katarzynakorobczuk?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/white-flowers-in-tilt-shift-lens-jkdxCa0n1Mg?utm_source=cantai&utm_medium=referral"
+    }
+  ]
+}

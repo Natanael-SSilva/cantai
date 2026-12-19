@@ -1,0 +1,76 @@
+{
+  "semana": "2026-W52",
+  "geradoEm": "2026-12-19T19:16:37.568Z",
+  "fotos": [
+    {
+      "tema": "mountains sunrise",
+      "id": "Og7HpJlm11A",
+      "url": "https://images.unsplash.com/photo-1510145723279-9f84b51862b2?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTZ8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#262626",
+      "descricao": "black mountain with fogs during sunrise",
+      "autor": "Fabrizio Conti",
+      "autorUrl": "https://unsplash.com/@conti_photos?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/black-mountain-with-fogs-during-sunrise-Og7HpJlm11A?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "forest light",
+      "id": "pea1RHg3Htw",
+      "url": "https://images.unsplash.com/photo-1595892361457-6518516443be?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTZ8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#262626",
+      "descricao": "green trees in forest during daytime",
+      "autor": "J Yeo",
+      "autorUrl": "https://unsplash.com/@jyeo?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/green-trees-in-forest-during-daytime-pea1RHg3Htw?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "ocean waves sunset",
+      "id": "GiGoe5QDXOY",
+      "url": "https://images.unsplash.com/photo-1565464089202-6b5d0ba084de?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTZ8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#d9d9f3",
+      "descricao": "ocean during daytime",
+      "autor": "Derick McKinney",
+      "autorUrl": "https://unsplash.com/@derickray?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/ocean-during-daytime-GiGoe5QDXOY?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "field flowers sky",
+      "id": "JpV_TtPKn9Y",
+      "url": "https://images.unsplash.com/photo-1713215675285-34addb667add?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTd8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#404026",
+      "descricao": "a view of a valley with yellow flowers in the foreground",
+      "autor": "Damian Ochrymowicz",
+      "autorUrl": "https://unsplash.com/@damian_ochrymowicz?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/a-view-of-a-valley-with-yellow-flowers-in-the-foreground-JpV_TtPKn9Y?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "lake reflection mountain",
+      "id": "Vw3a0HgE7AM",
+      "url": "https://images.unsplash.com/photo-1600240644455-3edc55c375fe?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTd8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#262640",
+      "descricao": "A calm lake reflecting rocky mountains under a warm sky, framed by weathered wood",
+      "autor": "Alessio Furlan",
+      "autorUrl": "https://unsplash.com/@alessiofurlan?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/lake-and-mountains-framed-by-wood-Vw3a0HgE7AM?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "waterfall nature",
+      "id": "xOrn1bp7eno",
+      "url": "https://images.unsplash.com/photo-1509018778968-5341380562c0?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTd8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#f3f3f3",
+      "descricao": "time lapse photography of waterfalls",
+      "autor": "tom coe",
+      "autorUrl": "https://unsplash.com/@tomcoe?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/time-lapse-photography-of-waterfalls-xOrn1bp7eno?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "golden hour meadow",
+      "id": "l2WMcAsy9uw",
+      "url": "https://images.unsplash.com/photo-1586806922577-714a1ed695dd?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTc3MDc3OTd8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#26260c",
+      "descricao": "green grass field during daytime",
+      "autor": "Aarón Blanco Tejedor",
+      "autorUrl": "https://unsplash.com/@the_meaning_of_love?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/green-grass-field-during-daytime-l2WMcAsy9uw?utm_source=cantai&utm_medium=referral"
+    }
+  ]
+}
