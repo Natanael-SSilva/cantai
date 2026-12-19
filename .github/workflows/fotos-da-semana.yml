@@ -1,0 +1,39 @@
+name: Fotos da semana
+
+# Gera as fotos do Versículo do Dia para a semana atual e as 2 seguintes.
+# Roda toda quarta-feira (e manualmente em Actions → "Fotos da semana" → Run workflow).
+on:
+  schedule:
+    - cron: '23 13 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fotos-da-semana
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Buscar fotos no Unsplash
+        run: node scripts/fotos-da-semana.mjs
+        env:
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+      - name: Publicar
+        run: |
+          git add fotos
+          if git diff --cached --quiet; then
+            echo "Nada novo."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "fotos: atualiza as fotos da semana"
+          git push
