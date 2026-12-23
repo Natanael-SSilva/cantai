@@ -1,0 +1,76 @@
+{
+  "semana": "2027-W01",
+  "geradoEm": "2026-12-23T19:39:11.193Z",
+  "fotos": [
+    {
+      "tema": "mountains sunrise",
+      "id": "71IoLCLPrpE",
+      "url": "https://images.unsplash.com/photo-1587732593713-d790a1cf92e8?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgwNTQ3NDl8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#594059",
+      "descricao": "snow covered mountain during sunset",
+      "autor": "Roman Nguyen",
+      "autorUrl": "https://unsplash.com/@march08?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/snow-covered-mountain-during-sunset-71IoLCLPrpE?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "forest light",
+      "id": "WgT_B4mN0BA",
+      "url": "https://images.unsplash.com/photo-1502580969434-4550a9e56735?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgwNTQ3NDl8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#737359",
+      "descricao": "twilight photography of green leafed forest",
+      "autor": "Toby Wong",
+      "autorUrl": "https://unsplash.com/@hitobywong?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/twilight-photography-of-green-leafed-forest-WgT_B4mN0BA?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "ocean waves sunset",
+      "id": "LtEEVKMAuak",
+      "url": "https://images.unsplash.com/photo-1604580825672-1918a2be7cca?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgwNTQ3NDl8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#c0a68c",
+      "descricao": "ocean waves crashing on shore during sunset",
+      "autor": "Polina Kuzovkova",
+      "autorUrl": "https://unsplash.com/@p_kuzovkova?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/ocean-waves-crashing-on-shore-during-sunset-LtEEVKMAuak?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "field flowers sky",
+      "id": "RkOtjbPuHZw",
+      "url": "https://images.unsplash.com/photo-1543862475-eb136770ae9b?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgwNTQ3NTB8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#73c0f3",
+      "descricao": "red flower field",
+      "autor": "Alexandr Hovhannisyan",
+      "autorUrl": "https://unsplash.com/@alexanh20?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/red-flower-field-RkOtjbPuHZw?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "lake reflection mountain",
+      "id": "arqIsgHO-D8",
+      "url": "https://images.unsplash.com/flagged/photo-1553459706-6bec09533b13?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgwNTQ3NTB8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#a6c0d9",
+      "descricao": "water wave during daytime",
+      "autor": "Mitchell Henderson",
+      "autorUrl": "https://unsplash.com/@mtk402?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/water-wave-during-daytime-arqIsgHO-D8?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "waterfall nature",
+      "id": "WB0wtXvRJ1c",
+      "url": "https://images.unsplash.com/photo-1566092977178-7b669b289a69?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgwNTQ3NTB8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#262626",
+      "descricao": "waterfall between rocks",
+      "autor": "Patrick Hodskins",
+      "autorUrl": "https://unsplash.com/@phodskins?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/waterfall-between-rocks-WB0wtXvRJ1c?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "golden hour meadow",
+      "id": "13vhe7JM1k4",
+      "url": "https://images.unsplash.com/photo-1717920690451-eef388bb551d?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTgwNTQ3NTF8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#d9d9f3",
+      "descricao": "a grassy field with mountains in the background",
+      "autor": "Bhuban Narzari",
+      "autorUrl": "https://unsplash.com/@narzari_bhuban?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/a-grassy-field-with-mountains-in-the-background-13vhe7JM1k4?utm_source=cantai&utm_medium=referral"
+    }
+  ]
+}
