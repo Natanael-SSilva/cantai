@@ -1,0 +1,76 @@
+{
+  "semana": "2027-W02",
+  "geradoEm": "2026-12-30T20:20:08.448Z",
+  "fotos": [
+    {
+      "tema": "mountains sunrise",
+      "id": "f9TFIyvu1cE",
+      "url": "https://images.unsplash.com/photo-1562697279-898cb0ebb067?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg2NjIwMDZ8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#0c2626",
+      "descricao": "the sun is setting over a mountain range",
+      "autor": "Vlad Panov",
+      "autorUrl": "https://unsplash.com/@witikiki?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/the-sun-is-setting-over-a-mountain-range-f9TFIyvu1cE?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "forest light",
+      "id": "MUwn8pQt87Q",
+      "url": "https://images.unsplash.com/photo-1519455781779-696319c66dcd?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg2NjIwMDd8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#262626",
+      "descricao": "trees in forest with sun rays",
+      "autor": "Casey Horner",
+      "autorUrl": "https://unsplash.com/@mischievous_penguins?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/trees-in-forest-with-sun-rays-MUwn8pQt87Q?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "ocean waves sunset",
+      "id": "SVgLJl4wf8A",
+      "url": "https://images.unsplash.com/photo-1598763182769-86d7bc84d5f3?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg2NjIwMDd8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#d9d9d9",
+      "descricao": "a person riding a surfboard on a wave in the ocean",
+      "autor": "Thomas Yohei",
+      "autorUrl": "https://unsplash.com/@thomasyohei?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/a-person-riding-a-surfboard-on-a-wave-in-the-ocean-SVgLJl4wf8A?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "field flowers sky",
+      "id": "SOTpWRLSOyQ",
+      "url": "https://images.unsplash.com/photo-1649613995069-5b15cdbd2e6d?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg2NjIwMDd8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#a6a6a6",
+      "descricao": "a large field of yellow flowers under a cloudy sky",
+      "autor": "Red Zeppelin",
+      "autorUrl": "https://unsplash.com/@redzeppelin?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/a-large-field-of-yellow-flowers-under-a-cloudy-sky-SOTpWRLSOyQ?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "lake reflection mountain",
+      "id": "O2Z3__y5pI0",
+      "url": "https://images.unsplash.com/photo-1635830569804-1867a983485f?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg2NjIwMDd8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#262626",
+      "descricao": "a body of water surrounded by mountains and trees",
+      "autor": "Kyle McLeod",
+      "autorUrl": "https://unsplash.com/@kylesmac?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/a-body-of-water-surrounded-by-mountains-and-trees-O2Z3__y5pI0?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "waterfall nature",
+      "id": "PH0Ft-WxFGE",
+      "url": "https://images.unsplash.com/photo-1621249111350-033ec4013091?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg2NjIwMDh8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#262626",
+      "descricao": "water falls in the middle of forest",
+      "autor": "Bia Octavia",
+      "autorUrl": "https://unsplash.com/@biaoctavia?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/water-falls-in-the-middle-of-forest-PH0Ft-WxFGE?utm_source=cantai&utm_medium=referral"
+    },
+    {
+      "tema": "golden hour meadow",
+      "id": "nf4ZNWa_fT4",
+      "url": "https://images.unsplash.com/photo-1571035363930-a25905916f0e?ixid=M3w5NTA1MDJ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg2NjIwMDh8&ixlib=rb-4.1.0&w=1080&h=1920&fit=crop&crop=entropy&q=80&fm=jpg",
+      "cor": "#0c260c",
+      "descricao": "green-leaved trees",
+      "autor": "Meritt Thomas",
+      "autorUrl": "https://unsplash.com/@merittthomas?utm_source=cantai&utm_medium=referral",
+      "fotoUrl": "https://unsplash.com/photos/green-leaved-trees-nf4ZNWa_fT4?utm_source=cantai&utm_medium=referral"
+    }
+  ]
+}
